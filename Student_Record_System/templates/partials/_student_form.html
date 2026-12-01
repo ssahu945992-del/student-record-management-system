@@ -1,0 +1,121 @@
+<form method="POST" class="needs-validation" novalidate>
+    <div class="row g-3">
+        <!-- Roll Number -->
+        <div class="col-md-4">
+            <label for="roll_number" class="form-label fw-semibold">Roll Number <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="roll_number" name="roll_number"
+                   placeholder="e.g., BT24CS001" minlength="3" maxlength="20"
+                   value="{{ student.get('roll_number', '') }}" required>
+            <div class="invalid-feedback">Please enter a valid roll number (min 3 characters).</div>
+        </div>
+
+        <!-- Full Name -->
+        <div class="col-md-8">
+            <label for="full_name" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="full_name" name="full_name"
+                   placeholder="e.g., Aarav Sharma" minlength="2" maxlength="100"
+                   value="{{ student.get('full_name', '') }}" required>
+            <div class="invalid-feedback">Please enter the student's full name.</div>
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6">
+            <label for="email" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+            <input type="email" class="form-control" id="email" name="email"
+                   placeholder="e.g., aarav@college.edu"
+                   value="{{ student.get('email', '') }}" required>
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+        </div>
+
+        <!-- Phone -->
+        <div class="col-md-6">
+            <label for="phone" class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
+            <input type="tel" class="form-control" id="phone" name="phone"
+                   placeholder="e.g., 9876543210" pattern="[0-9+\-\s]{7,15}"
+                   value="{{ student.get('phone', '') }}" required>
+            <div class="invalid-feedback">Please enter a valid phone number (7-15 digits).</div>
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="col-md-4">
+            <label for="dob" class="form-label fw-semibold">Date of Birth <span class="text-danger">*</span></label>
+            <input type="date" class="form-control" id="dob" name="dob"
+                   value="{{ student.get('dob', '') }}" required>
+            <div class="invalid-feedback">Please select the date of birth.</div>
+        </div>
+
+        <!-- Gender -->
+        <div class="col-md-4">
+            <label for="gender" class="form-label fw-semibold">Gender <span class="text-danger">*</span></label>
+            <select class="form-select" id="gender" name="gender" required>
+                <option value="" disabled {% if not student.get('gender') %}selected{% endif %}>Select gender...</option>
+                {% for g in genders %}
+                    <option value="{{ g }}" {% if student.get('gender') == g %}selected{% endif %}>{{ g }}</option>
+                {% endfor %}
+            </select>
+            <div class="invalid-feedback">Please select a gender.</div>
+        </div>
+
+        <!-- Status -->
+        <div class="col-md-4">
+            <label for="status" class="form-label fw-semibold">Enrollment Status <span class="text-danger">*</span></label>
+            <select class="form-select" id="status" name="status" required>
+                {% set current_status = student.get('status', 'Active') %}
+                {% for st in statuses %}
+                    <option value="{{ st }}" {% if current_status == st %}selected{% endif %}>{{ st }}</option>
+                {% endfor %}
+            </select>
+            <div class="invalid-feedback">Please select an enrollment status.</div>
+        </div>
+
+        <!-- Department -->
+        <div class="col-md-4">
+            <label for="department" class="form-label fw-semibold">Department / Branch <span class="text-danger">*</span></label>
+            <select class="form-select" id="department" name="department" required>
+                <option value="" disabled {% if not student.get('department') %}selected{% endif %}>Select branch...</option>
+                {% for dept in departments %}
+                    <option value="{{ dept }}" {% if student.get('department') == dept %}selected{% endif %}>{{ dept }}</option>
+                {% endfor %}
+            </select>
+            <div class="invalid-feedback">Please select a department.</div>
+        </div>
+
+        <!-- Semester -->
+        <div class="col-md-4">
+            <label for="semester" class="form-label fw-semibold">Semester <span class="text-danger">*</span></label>
+            <select class="form-select" id="semester" name="semester" required>
+                <option value="" disabled {% if not student.get('semester') %}selected{% endif %}>Select semester...</option>
+                {% for sem in semesters %}
+                    <option value="{{ sem }}" {% if student.get('semester')|string == sem|string %}selected{% endif %}>Semester {{ sem }}</option>
+                {% endfor %}
+            </select>
+            <div class="invalid-feedback">Please select a semester (1-8).</div>
+        </div>
+
+        <!-- CGPA -->
+        <div class="col-md-4">
+            <label for="cgpa" class="form-label fw-semibold">CGPA (0.00 - 10.00) <span class="text-danger">*</span></label>
+            <input type="number" class="form-control" id="cgpa" name="cgpa"
+                   placeholder="e.g., 8.75" min="0" max="10" step="0.01"
+                   value="{{ student.get('cgpa', '') }}" required>
+            <div class="invalid-feedback">Enter a valid CGPA between 0.00 and 10.00.</div>
+        </div>
+
+        <!-- Address -->
+        <div class="col-12">
+            <label for="address" class="form-label fw-semibold">Address</label>
+            <textarea class="form-control" id="address" name="address" rows="2"
+                      placeholder="Enter residential address (optional)">{{ student.get('address', '') }}</textarea>
+        </div>
+    </div>
+
+    <hr class="my-4">
+    <div class="d-flex justify-content-end gap-2">
+        <a href="{{ cancel_url }}" class="btn btn-outline-secondary">
+            <i class="bi bi-x-circle me-1"></i>Cancel
+        </a>
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-circle me-1"></i>{{ submit_label }}
+        </button>
+    </div>
+</form>
